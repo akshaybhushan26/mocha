@@ -711,7 +711,7 @@ blockquote,
   max-width: 980px;
   margin: 65px auto;
   gap: 28px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 .tags button {
   background: var(--powder);
@@ -722,10 +722,10 @@ blockquote,
   border: 1px dashed #6087ab;
   outline: 6px solid var(--powder);
 }
-.tags button:nth-child(5):last-child {
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: calc((100% - 84px) / 4);
+@media (min-width: 761px) {
+  .tags button:nth-child(6):last-child {
+    grid-column: 3;
+  }
 }
 .tags button:nth-child(even) {
   rotate: 5deg;
@@ -808,9 +808,6 @@ blockquote,
   }
   .tags {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .tags button:nth-child(5):last-child {
-    width: calc((100% - 28px) / 2);
   }
 }
 .cinema {
