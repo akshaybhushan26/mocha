@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+private-media/**
+!private-media/**/
+!private-media/**/.gitkeep
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.vercel/
+test-results/
+playwright-report/
+*.log
+src/content/personal.ts
+
