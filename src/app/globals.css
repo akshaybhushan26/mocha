@@ -491,6 +491,20 @@ small {
   pointer-events: none;
 }
 
+.albumHeading {
+  margin-top: clamp(96px, 11vw, 160px);
+  font-size: clamp(38px, 5vw, 68px);
+}
+.prints:has(> :only-child) {
+  max-width: 480px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 841px) {
+  .prints:has(> :nth-child(4):last-child) {
+    max-width: 760px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .prints {
   max-width: 1120px;
   margin: 84px auto 0;
@@ -582,6 +596,7 @@ small {
   .printSlot:nth-child(even) {
     margin-left: 18%;
   }
+  .printSlot:only-child,
   .printSlot:nth-child(3n + 2) {
     width: 87%;
     margin: auto;
@@ -707,6 +722,11 @@ blockquote,
   border: 1px dashed #6087ab;
   outline: 6px solid var(--powder);
 }
+.tags button:nth-child(5):last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - 84px) / 4);
+}
 .tags button:nth-child(even) {
   rotate: 5deg;
   translate: 0 10px;
@@ -788,6 +808,9 @@ blockquote,
   }
   .tags {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .tags button:nth-child(5):last-child {
+    width: calc((100% - 28px) / 2);
   }
 }
 .cinema {

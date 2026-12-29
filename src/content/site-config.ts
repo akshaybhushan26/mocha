@@ -1,7 +1,7 @@
 import "server-only";
 // Use gift to omit unfinished content. Dates are in India. Keep the offset.
 export const site = {
-  mode: "preview" as "gift" | "preview",
+  mode: "gift" as "gift" | "preview",
   name: "Akshita",
   nickname: "Mocha",
   author: "Puchkuuu",

@@ -69,7 +69,7 @@ try {
     assert.equal(await el(".names").count(), 0);
     await scroll(".print", "photo");
     assert.equal(
-      (await p.request.get("/media/photo0.webp?w=640")).status(),
+      (await p.request.get(await el(".print img").first().getAttribute("src"))).status(),
       200,
     );
     const range = await p.request.get("/media/film.mp4", {

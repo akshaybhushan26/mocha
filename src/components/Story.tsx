@@ -46,7 +46,7 @@ function Intro({ d }: { d: StoryData }) {
         <h1>
           {c.greeting}
           <br />
-          <em>{d.nickname}.</em>
+          <em>{d.name}.</em>
         </h1>
         <p>{c.theme}</p>
         <p className="hand">{c.love}</p>
@@ -221,7 +221,7 @@ export default function Story({ data: d }: { data: StoryData }) {
             ))}
             <Reveal delay={3}>
               <h2>
-                {c.greeting} <em>{d.nickname}.</em>
+                {c.greeting} <em>{c.closingName}.</em>
               </h2>
             </Reveal>
             <Reveal delay={4}>{c.theme}</Reveal>

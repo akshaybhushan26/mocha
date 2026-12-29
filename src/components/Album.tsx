@@ -5,6 +5,11 @@ import type { StoryData } from "@/content";
 export function Album({ d }: { d: StoryData }) {
   const [active, set] = useState(-1);
   const photo = d.photos[active];
+  const groups = new Map<string, number[]>();
+  d.photos.forEach(({ heading }, i) => {
+    if (!groups.has(heading)) groups.set(heading, []);
+    groups.get(heading)!.push(i);
+  });
   const step = (delta: number) =>
     set((active + delta + d.photos.length) % d.photos.length);
   return (
@@ -13,34 +18,53 @@ export function Album({ d }: { d: StoryData }) {
         <h2>{d.copy.gallery}</h2>
         <p>{d.copy.moments}</p>
       </Reveal>
-      <div className="prints">
-        {d.photos.map((p, i) => (
-          <Reveal key={i} className="printSlot">
-            <button
-              className="print"
-              onClick={() => set(i)}
-              aria-label={"Expand photo " + (i + 1)}
-            >
-              <span className="frame">
-                <Picture
-                  src={p.image}
-                  alt={p.alt || p.caption}
-                  label={p.label}
-                  index={i}
-                />
-              </span>
-              <span className="hand">
-                {p.caption || (d.preview ? "[CAPTION]" : "")}
-              </span>
-              <small>{[p.date, p.location].filter(Boolean).join(" · ")}</small>
-            </button>
-          </Reveal>
-        ))}
-      </div>
+      {Array.from(groups, ([heading, indices]) => (
+        <div key={heading}>
+          {heading && (
+            <Reveal>
+              <h3 className="albumHeading">{heading}</h3>
+            </Reveal>
+          )}
+          <div className="prints">
+            {indices.map((i) => {
+              const p = d.photos[i];
+              return (
+                <Reveal key={p.image || p.label} className="printSlot">
+                  <button
+                    className="print"
+                    onClick={() => set(i)}
+                    aria-label={
+                      "Expand photo " + (i + 1) + (p.alt ? ", " + p.alt : "")
+                    }
+                  >
+                    <span
+                      className="frame"
+                      style={{ aspectRatio: p.ratio || undefined }}
+                    >
+                      <Picture
+                        src={p.image}
+                        alt={p.alt || p.caption}
+                        label={p.label}
+                        index={i}
+                      />
+                    </span>
+                    <span className="hand">
+                      {p.caption || (d.preview ? "[CAPTION]" : "")}
+                    </span>
+                    <small>
+                      {[p.date, p.location].filter(Boolean).join(" · ")}
+                    </small>
+                  </button>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      ))}
       {photo && (
         <Modal title="Photograph" close={() => set(-1)} step={step}>
           <div className="lightbox">
-            <div className="largePhoto" key={active}>
+            <div className="largePhoto" key={photo.image || photo.label}>
               <Picture
                 src={photo.image}
                 alt={photo.alt || photo.caption}

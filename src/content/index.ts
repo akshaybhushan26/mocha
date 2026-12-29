@@ -1,10 +1,11 @@
 import "server-only";
 // Resolve only configured media. Keep source paths on the server.
+import { createHash } from "node:crypto";
 import { existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { site } from "./site-config";
 import { copy } from "./messages";
-import { gallery } from "./gallery";
+import { gallery, mediaFiles } from "./gallery";
 import { timeline } from "./timeline";
 import { names } from "./nicknames";
 import { notesMode, notes, teaser } from "./notes";
@@ -29,7 +30,14 @@ export function assemble() {
     const ext = path
       .extname(remote ? new URL(file).pathname : file)
       .toLowerCase();
-    if (!/^\.(jpe?g|webp|png|avif|mp4|mp3|m4a|wav|ogg)$/.test(ext)) return "";
+    if (!/^\.(jpe?g|webp|png|avif|mp4|mov|webm|m4v|mp3|m4a|wav|ogg)$/.test(ext))
+      return "";
+    // A reordered gallery must never reuse an image URL for a different photo.
+    if (id === "photo") {
+      const version = remote ? value : value + ":" + statSync(file).mtimeMs;
+      id +=
+        "-" + createHash("sha256").update(version).digest("hex").slice(0, 24);
+    }
     sources.set(id + ext, file);
     return "/media/" + id + ext;
   }
@@ -37,10 +45,10 @@ export function assemble() {
     on = site.sections;
   const label = (name: string) => (preview ? "[" + name + "]" : "");
   const photos = on.gallery
-    ? gallery
+    ? gallery()
         .map((item, i) => ({
           ...item,
-          image: media("photo" + i, item.image),
+          image: media("photo", item.image),
           label: label("PHOTO " + String(i + 1).padStart(2, "0")),
         }))
         .filter((p) => preview || p.image)
@@ -52,7 +60,10 @@ export function assemble() {
           (e) => preview || e.description || e.media || e.annotation || e.date,
         )
     : [];
-  const film = on.film ? media("film", site.film) : "";
+  const film = on.film
+    ? media("film", site.film) ||
+      media("film", mediaFiles("video", /\.(mp4|mov|webm|m4v)$/i)[0] ?? "")
+    : "";
   const data = {
     ...site,
     preview,

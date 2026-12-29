@@ -6,6 +6,9 @@ import { Readable } from "node:stream";
 import sharp from "sharp";
 const types: Record<string, string> = {
   mp4: "video/mp4",
+  mov: "video/quicktime",
+  webm: "video/webm",
+  m4v: "video/mp4",
   mp3: "audio/mpeg",
   m4a: "audio/mp4",
   wav: "audio/wav",
